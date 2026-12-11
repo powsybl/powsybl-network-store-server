@@ -2292,7 +2292,7 @@ public class NetworkStoreRepository {
                                 : null);
                             values.add(attributes.getValue().getRegulating() != null
                                 ? attributes.getValue().getRegulating() : null);
-                            VoltageRegulationAttributes voltageRegulation = attributes.getValue() instanceof VoltageRegulationAttributes voltage
+                            VoltageRegulationNetworkStoreAttributes voltageRegulation = attributes.getValue() instanceof VoltageRegulationNetworkStoreAttributes voltage
                                 ? voltage : null;
                             values.add(voltageRegulation != null ? voltageRegulation.getTargetValue() : null);
                             values.add(voltageRegulation != null ? voltageRegulation.getTargetDeadband() : null);
@@ -2781,9 +2781,9 @@ public class NetworkStoreRepository {
         }
     }
 
-    private static VoltageRegulationAttributes toVoltageRegulation(RegulatingPointAttributes regulatingPoint) {
-        if (regulatingPoint == null || regulatingPoint instanceof VoltageRegulationAttributes) {
-            return (VoltageRegulationAttributes) regulatingPoint;
+    private static VoltageRegulationNetworkStoreAttributes toVoltageRegulation(RegulatingPointAttributes regulatingPoint) {
+        if (regulatingPoint == null || regulatingPoint instanceof VoltageRegulationNetworkStoreAttributes) {
+            return (VoltageRegulationNetworkStoreAttributes) regulatingPoint;
         }
         throw new PowsyblException("Regulating point of " + regulatingPoint.getRegulatingEquipmentId() + " is not a voltage regulation");
     }
@@ -3005,7 +3005,7 @@ public class NetworkStoreRepository {
                 RegulatingTapChangerType tapChangerType = RegulatingTapChangerType.valueOf(regulatingTapChangerType);
                 RegulatingPointAttributes regulatingPointAttributes = isVoltageRegulationHolder(type)
                     || tapChangerType.name().startsWith("RATIO_TAP_CHANGER")
-                    ? new VoltageRegulationAttributes()
+                    ? new VoltageRegulationNetworkStoreAttributes()
                     : new RegulatingPointAttributes();
                 // regulatingTapChangerType can not be null because it is part of primary key of table RegulatingPoint
                 // it will be NONE for injection
@@ -3023,7 +3023,7 @@ public class NetworkStoreRepository {
                     regulatingPointAttributes.setRegulatingTerminal(new TerminalRefAttributes(resultSet.getString(8), resultSet.getString(9)));
                 }
                 regulatingPointAttributes.setRegulating(resultSet.getBoolean(10));
-                if (regulatingPointAttributes instanceof VoltageRegulationAttributes voltageRegulation) {
+                if (regulatingPointAttributes instanceof VoltageRegulationNetworkStoreAttributes voltageRegulation) {
                     voltageRegulation.setTargetValue(getDoubleOrNaN(resultSet, 11));
                     voltageRegulation.setTargetDeadband(getDoubleOrNaN(resultSet, 12));
                     voltageRegulation.setSlope(getDoubleOrNaN(resultSet, 13));
