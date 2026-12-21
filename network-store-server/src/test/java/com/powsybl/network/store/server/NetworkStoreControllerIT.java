@@ -527,7 +527,7 @@ class NetworkStoreControllerIT {
             .andExpect(jsonPath("data[0].attributes.voltageLevelId2").value("vl22"));
 
         // generator creation and update
-        VoltageRegulationNetworkStoreAttributes regulatingPointAttributes = VoltageRegulationNetworkStoreAttributes.builder()
+        VoltageRegulationAttributes regulatingPointAttributes = VoltageRegulationAttributes.builder()
             .regulatingEquipmentId("id")
             .regulatedResourceType(ResourceType.LOAD)
             .regulatingTerminal(TerminalRefAttributes.builder().connectableId("idEq").side("ONE").build())
@@ -957,7 +957,7 @@ class NetworkStoreControllerIT {
                         .contentType(APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(Collections.singleton(n1))))
                 .andExpect(status().isCreated());
-        VoltageRegulationNetworkStoreAttributes regulatingPointAttributes = VoltageRegulationNetworkStoreAttributes.builder()
+        VoltageRegulationAttributes regulatingPointAttributes = VoltageRegulationAttributes.builder()
             .regulatingEquipmentId("id")
             .regulatingResourceType(ResourceType.GENERATOR)
             .regulatingTerminal(TerminalRefAttributes.builder().connectableId("idEq").side("ONE").build())
