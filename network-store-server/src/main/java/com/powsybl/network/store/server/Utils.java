@@ -106,14 +106,22 @@ public final class Utils {
         return placeholders.toString();
     }
 
-    public static NetworkAttributes getNetworkAttributes(Connection connection, UUID networkUuid, int variantNum, Mappings mappings, ObjectMapper mapper) {
-        try {
-            Resource<NetworkAttributes> networkAttributesResource = getNetwork(connection, networkUuid, variantNum, mappings, mapper)
-                    .orElseThrow(() -> new PowsyblException("Cannot retrieve source network attributes uuid : " + networkUuid + ", variantNum : " + variantNum));
-            return networkAttributesResource.getAttributes();
+    /**
+     * Retrieve only the full variant number of a network variant, without loading all the network attributes
+     */
+    public static int getNetworkFullVariantNum(Connection connection, UUID networkUuid, int variantNum) {
+        try (var preparedStmt = connection.prepareStatement(QueryCatalog.buildGetNetworkFullVariantNumQuery())) {
+            preparedStmt.setObject(1, networkUuid);
+            preparedStmt.setInt(2, variantNum);
+            try (ResultSet resultSet = preparedStmt.executeQuery()) {
+                if (resultSet.next()) {
+                    return resultSet.getInt(1);
+                }
+            }
         } catch (SQLException e) {
             throw new UncheckedSqlException(e);
         }
+        throw new PowsyblException("Cannot retrieve source network attributes uuid : " + networkUuid + ", variantNum : " + variantNum);
     }
 
     public static Optional<Resource<NetworkAttributes>> getNetwork(UUID uuid, int variantNum, DataSource dataSource, Mappings mappings, ObjectMapper mapper) {

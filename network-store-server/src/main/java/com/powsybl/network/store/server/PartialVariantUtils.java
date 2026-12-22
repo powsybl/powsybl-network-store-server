@@ -15,6 +15,7 @@ import java.util.*;
 import java.util.function.BooleanSupplier;
 import java.util.function.Function;
 import java.util.function.IntFunction;
+import java.util.function.IntUnaryOperator;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
@@ -120,7 +121,7 @@ public final class PartialVariantUtils {
 
     public static <T extends OwnerInfo> Set<T> getExternalAttributesToTombstone(
             Map<Integer, List<String>> externalAttributesResourcesIdsByVariant,
-            IntFunction<NetworkAttributes> fetchNetworkAttributes,
+            IntUnaryOperator fetchFullVariantNum,
             TriFunction<Integer, Integer, List<String>, Set<T>> fetchExternalAttributesOwnerInfoInVariant,
             IntFunction<Set<String>> fetchTombstonedExternalAttributesIds,
             Set<T> externalAttributesToTombstoneFromEquipments
@@ -136,8 +137,7 @@ public final class PartialVariantUtils {
         for (Map.Entry<Integer, List<String>> entry : externalAttributesResourcesIdsByVariant.entrySet()) {
             int variantNum = entry.getKey();
             List<String> resourcesIds = entry.getValue();
-            NetworkAttributes networkAttributes = fetchNetworkAttributes.apply(variantNum);
-            int fullVariantNum = networkAttributes.getFullVariantNum();
+            int fullVariantNum = fetchFullVariantNum.applyAsInt(variantNum);
             if (NetworkAttributes.isFullVariant(fullVariantNum)) {
                 fullVariant.add(variantNum);
             }
