@@ -325,6 +325,7 @@ class NetworkStoreValidationTest {
         svc.getVoltageRegulation().setMode(RegulationMode.REACTIVE_POWER).setRegulating(true);
         assertTrue(assertThrows(PowsyblException.class, () -> svc.setLocalTargetQ(Double.NaN)).getMessage().contains("localTargetQ (voltageRegulation is set with REACTIVE_POWER mode " +
                 "and regulating true and the terminal is unset)"));
+        svc.setLocalTargetV(220);
         svc.getVoltageRegulation().setMode(RegulationMode.VOLTAGE);
         assertTrue(assertThrows(PowsyblException.class, () -> svc.getVoltageRegulation().setMode(null)).getMessage().contains("Undefined value for voltageRegulation.regulationMode"));
     }
