@@ -1,2 +1,6 @@
 server:
   port : 23146
+spring:
+  http:
+    converters:
+      preferred-json-mapper: jackson2
