@@ -87,6 +87,13 @@ public final class QueryCatalog {
                 " and " + VARIANT_NUM_COLUMN + " = ?";
     }
 
+    public static String buildGetNetworkFullVariantNumQuery() {
+        return "select " + FULL_VARIANT_NUM_COLUMN +
+                " from " + NETWORK_TABLE +
+                " where " + UUID_COLUMN + " = ?" +
+                " and " + VARIANT_NUM_COLUMN + " = ?";
+    }
+
     public static String buildGetIdentifiablesQuery(String tableName, Collection<String> columns) {
         return "select " + ID_COLUMN + ", " +
                 String.join(", ", columns) +
