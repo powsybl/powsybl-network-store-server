@@ -421,7 +421,7 @@ public class NetworkStoreRepository {
         try (var connection = dataSource.getConnection()) {
             int sourceFullVariantNum = getNetworkFullVariantNum(connection, uuid, sourceVariantNum);
             LOGGER.info("Cloning network {} variant {} to variant {}", uuid, sourceVariantNum, targetVariantNum);
-            int fullVariantNum = getFullVariantNum(sourceVariantNum, sourceFullVariantNum);
+            int fullVariantNum = getTargetFullVariantNum(sourceVariantNum, sourceFullVariantNum);
             try (var preparedStmt = connection.prepareStatement(buildCloneNetworksQuery(mappings.getNetworkMappings().getColumnsMapping().keySet()))) {
                 preparedStmt.setInt(1, targetVariantNum);
                 preparedStmt.setString(2, nonNullTargetVariantId);
@@ -440,7 +440,7 @@ public class NetworkStoreRepository {
         LOGGER.info("Network variant clone done in {} ms", stopwatch.elapsed(TimeUnit.MILLISECONDS));
     }
 
-    private static int getFullVariantNum(int sourceVariantNum, int sourceFullVariantNum) {
+    private static int getTargetFullVariantNum(int sourceVariantNum, int sourceFullVariantNum) {
         int fullVariantNum = sourceFullVariantNum;
         if (NetworkAttributes.isFullVariant(sourceFullVariantNum)) {
             // Override fullVariantNum when it's a clone from full to partial variant

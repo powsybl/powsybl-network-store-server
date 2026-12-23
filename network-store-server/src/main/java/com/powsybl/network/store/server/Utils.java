@@ -106,9 +106,6 @@ public final class Utils {
         return placeholders.toString();
     }
 
-    /**
-     * Retrieve only the full variant number of a network variant, without loading all the network attributes
-     */
     public static int getNetworkFullVariantNum(Connection connection, UUID networkUuid, int variantNum) {
         try (var preparedStmt = connection.prepareStatement(QueryCatalog.buildGetNetworkFullVariantNumQuery())) {
             preparedStmt.setObject(1, networkUuid);
