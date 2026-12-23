@@ -18,7 +18,7 @@ import org.springframework.test.context.ContextHierarchy;
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT, properties = {"spring.config.location=classpath:application.yaml"})
 @ContextHierarchy({@ContextConfiguration(classes = {NetworkStoreApplication.class})})
-public class AreaIt extends AbstractAreaTest {
+public class AreaIT extends AbstractAreaTest {
     @Test
     @Override
     public void testSetterGetterInMultiVariants() {
